@@ -81,7 +81,7 @@ h1,h2,h3{margin:0;line-height:1.05}
 .lv.o{background:linear-gradient(#ffcf6b,#ffa12a);color:#4a2600;box-shadow:0 5px 0 #c26a00}
 .lv.r{background:linear-gradient(#ffa860,#f2701c);color:#fff;box-shadow:0 5px 0 #b44a06}
 .ear{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding-top:24px}
-#game.earm .ear{display:flex}#game.earm #staff{visibility:hidden}#game.earm.rev .ear{display:none}#game.earm.rev #staff{visibility:visible}
+#game.earm .ear{display:flex}#game.reff .earRef{display:none}#game.reff .earHint.a{display:none}#game:not(.reff) .earHint.b{display:none}#game.earm #staff{visibility:hidden}#game.earm.rev .ear{display:none}#game.earm.rev #staff{visibility:visible}
 .earBtn{width:clamp(84px,17vh,136px);height:clamp(84px,17vh,136px);border-radius:50%;border:0;color:#fff;background:radial-gradient(circle at 35% 30%,#a875f0,#6a2fc0);box-shadow:0 8px 0 #4a1f8a,0 14px 30px rgba(74,31,138,.35);cursor:pointer;display:grid;place-items:center}
 .earBtn svg{width:52%;height:52%}.earBtn:active{transform:translateY(4px);box-shadow:0 4px 0 #4a1f8a}
 .earBtn.pl{animation:earpl .7s ease-out}@keyframes earpl{0%{box-shadow:0 8px 0 #4a1f8a,0 0 0 0 rgba(168,117,240,.7)}100%{box-shadow:0 8px 0 #4a1f8a,0 0 0 34px rgba(168,117,240,0)}}
@@ -90,6 +90,7 @@ h1,h2,h3{margin:0;line-height:1.05}
 .modeSw{display:flex;gap:6px;background:rgba(0,0,0,.2);border-radius:99px;padding:5px;margin:0 auto 12px;width:max-content;max-width:100%}
 .modeSw button{border:0;border-radius:99px;padding:10px 18px;font:800 16px inherit;font-family:inherit;background:transparent;color:#fff;cursor:pointer;display:flex;gap:8px;align-items:center}
 .modeSw button.on{background:#ffe14d;color:#3a2a00}
+.refSw{display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;font-weight:800;margin:-4px 0 14px}
 .earNote{color:#fff;text-align:center;font-weight:700;margin:0 0 12px;opacity:.9}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;color:#fff;font-weight:700;font-size:14px;margin:0 0 14px}.legend i{display:inline-block;width:16px;height:16px;border-radius:6px;vertical-align:-3px;margin-right:6px}
 .lv.boss svg{width:44px;height:40px}
@@ -218,6 +219,9 @@ h1,h2,h3{margin:0;line-height:1.05}
 .dlg{background:#fff;border-radius:28px;padding:24px;max-width:460px;width:100%;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.2);animation:pop .25s}
 .dlg h2{font-size:clamp(26px,4vw,36px);margin-bottom:8px}
 .dlg p{margin:0 0 18px;font-size:17px;color:#4a4560}
+.dlg .rep{display:block;white-space:pre-wrap;text-align:left;font-size:14px;line-height:1.45;max-height:52vh;overflow:auto;background:#f6f3fc;border-radius:14px;padding:12px 14px;color:#2a2540}
+.nmIn{margin-top:12px;width:100%;font:700 18px inherit;font-family:inherit;padding:12px 14px;border-radius:14px;border:2px solid #d9d0ef;outline:none}.nmIn:focus{border-color:#7a3fbf}
+#ov .dlg{max-height:96vh;overflow:auto}
 .dlg .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .icard{max-width:520px;padding:20px 22px 22px}
 .icard .ik{margin:0 0 6px;font-weight:800;color:#7a3fbf;font-size:16px}
@@ -263,7 +267,8 @@ h1,h2,h3{margin:0;line-height:1.05}
 .mini{display:inline-flex;align-items:center;gap:6px;background:#fff4c7;color:#5b4500;border-radius:99px;padding:4px 12px;font-weight:700;font-size:14px}
 .mcard{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .mode{background:#fff;color:var(--ink);border:0;border-radius:22px;padding:16px;text-align:left;box-shadow:0 6px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;gap:6px}
-.mode b{font-size:21px}.mode span{color:#5a5470;font-size:15px}
+.mode b{font-size:21px}
+.mode.rv{background:linear-gradient(135deg,#fff7d6,#ffe9a8)}.mode .wk{display:flex;flex-wrap:wrap;gap:6px}.mode .wk i{font-style:normal;font-weight:700;font-size:13px;background:#fff;border-radius:99px;padding:3px 10px;color:#7a3fbf}.mode span{color:#5a5470;font-size:15px}
 .mode em{font-style:normal;font-weight:700;font-size:13px;color:#7a3fbf}
 .mode.on{outline:4px solid #ffe14d}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}
@@ -327,7 +332,7 @@ input[type=range]{width:160px;accent-color:#7a3fbf;height:44px}
     <div class="prog"><i id="hP" style="width:0"></i><span id="hPt">0/0</span></div>
     <div class="coin"><i></i><span data-coins>0</span></div>
   </div>
-  <div class="stf"><div class="paper"><div class="q" id="qtxt">Какую ноту ты видишь?</div><div class="fb" id="fb"></div><svg id="staff" viewBox="0 -120 600 200" aria-label="Нотный стан"></svg><div class="ear" id="ear"><button class="earBtn" id="earPlay" aria-label="Послушать ещё раз"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="earHint">Нажми, чтобы послушать ещё раз</div><button class="earRef" id="earRef">Эталон: До</button></div></div></div>
+  <div class="stf"><div class="paper"><div class="q" id="qtxt">Какую ноту ты видишь?</div><div class="fb" id="fb"></div><svg id="staff" viewBox="0 -120 600 200" aria-label="Нотный стан"></svg><div class="ear" id="ear"><button class="earBtn" id="earPlay" aria-label="Послушать ещё раз"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="earHint a">Нажми, чтобы послушать ещё раз</div><div class="earHint b">Сначала звучит До, потом загаданная нота</div><button class="earRef" id="earRef">Эталон: До</button></div></div></div>
   <div class="scene" id="scene">
     <div class="sky" data-sky></div>
     <div class="lay cl" data-cl></div><div class="lay far" data-far></div><div class="lay near" data-near></div><div class="lay gr" data-gr></div>
@@ -370,7 +375,7 @@ input[type=range]{width:160px;accent-color:#7a3fbf;height:44px}
 
 <!-- STATS -->
 <section class="scr pg" id="stats" style="background:#1f5f8f">
-  <div class="top"><button class="btn ghost" data-go="home">Назад</button><h2>Мои успехи</h2></div>
+  <div class="top"><button class="btn ghost" data-go="home">Назад</button><h2>Мои успехи</h2><button class="btn o" id="repBtn" style="margin-left:auto">Отчёт для учителя</button></div>
   <div class="body"><div class="wrap" id="sbody"></div></div>
 </section>
 
@@ -487,7 +492,13 @@ const W=[
 ['Новый рекорд!','Новий рекорд!','New record!'],['Нужно ещё потренироваться','Треба ще потренуватися','Needs more practice'],['Неплохо! Повтори трудные ноты','Непогано! Повтори складні ноти','Not bad! Review the tricky notes'],['Хорошо!','Добре!','Good!'],
 ['Все ноты найдены!','Усі ноти знайдено!','All notes found!'],['Тренировка окончена','Тренування завершено','Practice finished'],
 ['с первого раза','з першого разу','first try'],['ошибок','помилок','mistakes'],['точность','точність','accuracy'],['монет','монет','coins'],
-['Дальше','Далі','Next'],['малая','мала','small'],['1-я','1-а','1st'],['2-я','2-а','2nd'],['3-я','3-я','3rd'],['Ещё раз','Ще раз','Again'],
+['Дальше','Далі','Next'],
+['До перед нотой','До перед нотою','C before the note'],['В режиме «На слух» сначала звучит До, потом загаданная нота — так проще сравнивать','У режимі «На слух» спочатку звучить До, потім загадана нота — так легше порівнювати','In “By ear” mode C plays first, then the hidden note, so it is easier to compare'],
+['Сначала звучит До, потом загаданная нота','Спочатку звучить До, потім загадана нота','First C plays, then the hidden note'],
+['Повторим трудные ноты','Повторимо складні ноти','Review tricky notes'],['Только те ноты, в которых чаще всего ошибаешься. Спокойно, без погони.','Лише ті ноти, у яких найчастіше помиляєшся. Спокійно, без погоні.','Only the notes you get wrong most often. Calm, no chase.'],['15 нот','15 нот','15 notes'],
+['Пока мало ответов — поиграй уровни','Поки мало відповідей — пограй рівні','Not enough answers yet — play some levels'],
+['Пока мало ответов — поиграй уровни, и игра сама найдёт трудные ноты','Поки мало відповідей — пограй рівні, і гра сама знайде складні ноти','Not enough answers yet — play some levels and the game will find your tricky notes'],
+['Отчёт для учителя','Звіт для вчителя','Report for teacher'],['малая','мала','small'],['1-я','1-а','1st'],['2-я','2-а','2nd'],['3-я','3-я','3rd'],['Ещё раз','Ще раз','Again'],
 ['Чтение нот','Читання нот','Reading'],['На слух','На слух','By ear'],['Какую ноту ты слышишь?','Яку ноту ти чуєш?','Which note do you hear?'],
 ['Нажми, чтобы послушать ещё раз','Натисни, щоб послухати ще раз','Tap to listen again'],['Послушать ещё раз','Послухати ще раз','Listen again'],['Эталон: До','Еталон: До','Reference: C'],
 ['Нота не показывается — только звучит. Слушай и угадывай!','Нота не показується — лише звучить. Слухай і вгадуй!','The note is not shown, you only hear it. Listen and guess!'],
@@ -537,6 +548,7 @@ const R=[
  [/^Лучшая серия: (\d+) подряд$/,(m,n)=>U?`Найкраща серія: ${n} поспіль`:`Best streak: ${n} in a row`],
  [/^(\d+) нот$/,(m,n)=>U?`${n} нот`:`${n} notes`],[/^(\d+) с$/,(m,n)=>U?`${n} с`:`${n} s`],[/^(\d+) подряд$/,(m,n)=>U?`${n} поспіль`:`${n} in a row`],
  [/^ошибок: (\d+)$/,(m,n)=>U?`помилок: ${n}`:`mistakes: ${n}`],
+ [new RegExp(`^((?:${NR}) (?:малой|первой|второй|третьей) октавы)(, (?:${NR}) (?:малой|первой|второй|третьей) октавы)+$`),m=>m.split(', ').map(tr).join(', ')],
  [/^Октавы: (.+)$/,(m,x)=>(U?'Октави: ':'Octaves: ')+x.split(', ').map(tr).join(', ')],
  [/^(.+) · (.+)$/,(m,a,b)=>tr(a)+' · '+tr(b)],
  [/^— (\d+)% верно(?:, в среднем ([\d.]+) с)?$/,(m,p,t)=>U?`— ${p}% правильно${t?`, у середньому ${t} с`:''}`:`— ${p}% correct${t?`, ${t} s on average`:''}`],
@@ -627,6 +639,7 @@ const MED=[
  ['hundred','Сто нот','Назвать правильно 100 нот','100','#2fb35a'],
  ['cosmo','Большой мастер','Сдать большой экзамен','∞','#22137a']];
 const MODES=[
+ ['review','Повторим трудные ноты','Только те ноты, в которых чаще всего ошибаешься. Спокойно, без погони.','15 нот'],
  ['calm','Спокойная тренировка','Без барабана и спешки. Если задумаешься, кнопка подскажет.','20 нот'],
  ['speed','Скорость','Назови как можно больше нот за 60 секунд.','60 секунд'],
  ['nomiss','Без ошибок','Сколько нот подряд ты назовёшь без единой ошибки?','до первой ошибки'],
@@ -636,7 +649,7 @@ const DT=[['ok','Назови 10 нот правильно',10],['lvl','Прой
 
 /* ================= SAVE ================= */
 const KEY='notny-pobeg-v1';
-const DEF=()=>({coins:0,stars:{},medals:{},skins:['basic'],acc:[],skin:'basic',wear:{},stats:{},conf:{},rec:{speed:0,nomiss:0,exam:0},tot:{n:0,ok:0},day:{},set:{sfx:true,music:true,vol:.7,pluck:true,gtr:true,lat:false,shuffle:false,diff:1,hints:true},oct:[4],mode:'calm'});
+const DEF=()=>({coins:0,stars:{},medals:{},skins:['basic'],acc:[],skin:'basic',wear:{},stats:{},conf:{},rec:{speed:0,nomiss:0,exam:0},tot:{n:0,ok:0},day:{},set:{sfx:true,music:true,vol:.7,pluck:true,gtr:true,lat:false,shuffle:false,diff:1,hints:true,ref:true},oct:[4],mode:'calm'});
 let S;try{S=Object.assign(DEF(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=DEF()}
 S.set=Object.assign(DEF().set,S.set||{});if(S.lv===3){const mv=o=>o<=24?o:o>=35&&o<=39?o+3:null,nb={},ns={};for(const k in S.best||{}){const n=mv(+k);if(n!=null)nb[n]=S.best[k]}for(const k in S.stars||{}){const n=mv(+k);if(n!=null)ns[n]=S.stars[k]}S.best=nb;S.stars=ns;S.lv=4}else if(S.lv!==4){S.stars={};S.best={};S.lv=4}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -650,7 +663,17 @@ function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)
   verb=AC.createConvolver();verb.buffer=ir;const wet=AC.createGain();wet.gain.value=.25;verb.connect(wet).connect(master);
   dry=AC.createGain();dry.connect(master);const send=AC.createGain();send.gain.value=.3;dry.connect(send).connect(verb);
   gbus=AC.createBiquadFilter();gbus.type='lowpass';gbus.frequency.value=2400;gbus.Q.value=.45;gbus.connect(dry);loadSnd()}catch(e){return null}}
- if(AC.state==='suspended')AC.resume().catch(()=>{});master.gain.value=S.set.vol;return AC}
+ if(AC.state==='suspended')AC.resume().catch(()=>{});iosUnlock();master.gain.value=S.set.vol;return AC}
+/* iPhone/iPad: чтобы звук шёл как у видео и не глушился переключателем «Без звука» */
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);let silEl=null;
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+function iosUnlock(){if(!IOS)return;try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
+ if(!silEl){const sr=8000,n=sr/2,b=new ArrayBuffer(44+n),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);for(let i=0;i<n;i++)v.setUint8(44+i,128);
+  silEl=document.createElement('audio');silEl.src=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));silEl.loop=true;silEl.setAttribute('playsinline','');silEl.preload='auto'}
+ if(silEl.paused&&!document.hidden){const pr=silEl.play();if(pr)pr.catch(()=>{})}}
+document.addEventListener('visibilitychange',()=>{if(silEl&&document.hidden)silEl.pause()});
+document.addEventListener('pointerdown',()=>{if(AC)ac()},{capture:true});
 function loadSnd(){if(sndOn||!AC||!window.SND)return;sndOn=true;for(const [k,v] of Object.entries(window.SND)){try{const bin=atob(v.slice(v.indexOf(',')+1)),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);AC.decodeAudioData(u.buffer,b=>{BUF[k]=b},()=>{})}catch(e){}}}
 {const sc=document.createElement('script');sc.src='sounds.js';sc.onload=loadSnd;document.head.appendChild(sc)}
 const NN=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'],nm=m=>NN[m%12]+(Math.floor(m/12)-1);
@@ -897,11 +920,12 @@ $('#playBtn').onclick=()=>{ac();sfx.click();if(!S.tot.n)startLevel(0);else show(
 /* ================= MAP ================= */
 function lvState(i){const b=BEST()[i];if(b==null)return['','ещё не играл'];if(b===0)return['g','без ошибок'];return[b<=2?'y':b<=4?'o':'r','ошибок: '+b]}
 function renderMap(){const cur=curLevel();
- $('#worlds').innerHTML=`<div class="modeSw"><button data-ear="0" class="${S.ear?'':'on'}"><span>👀</span><span>Чтение нот</span></button><button data-ear="1" class="${S.ear?'on':''}"><span>👂</span><span>На слух</span></button></div>${S.ear?'<p class="earNote">Нота не показывается — только звучит. Слушай и угадывай!</p>':''}<div class="legend"><span><i style="background:#fff"></i>не пройден</span><span><i style="background:#2fb35a"></i>без ошибок</span><span><i style="background:#ffd02a"></i>1–2 ошибки</span><span><i style="background:#ffa12a"></i>3–4 ошибки</span><span><i style="background:#f2701c"></i>5 и больше</span></div>`+WORLDS.map((w,wi)=>{const lv=LV.filter(l=>l.w===wi),t=TH[w.th];
+ $('#worlds').innerHTML=`<div class="modeSw"><button data-ear="0" class="${S.ear?'':'on'}"><span>👀</span><span>Чтение нот</span></button><button data-ear="1" class="${S.ear?'on':''}"><span>👂</span><span>На слух</span></button></div>${S.ear?`<p class="earNote">Нота не показывается — только звучит. Слушай и угадывай!</p><div class="refSw"><span>До перед нотой</span><button class="tg ${S.set.ref?'on':''}" id="refTg" role="switch" aria-label="До перед нотой"></button></div>`:''}<div class="legend"><span><i style="background:#fff"></i>не пройден</span><span><i style="background:#2fb35a"></i>без ошибок</span><span><i style="background:#ffd02a"></i>1–2 ошибки</span><span><i style="background:#ffa12a"></i>3–4 ошибки</span><span><i style="background:#f2701c"></i>5 и больше</span></div>`+WORLDS.map((w,wi)=>{const lv=LV.filter(l=>l.w===wi),t=TH[w.th];
   return `<div class="world" style="background-color:${t.bg};background-image:${enc(t.near)}"><h3>${wi+1}. ${w.name}</h3><p>${w.sub} · догоняет ${VN[w.vil].toLowerCase()}</p><div class="lvls">`+
   lv.map(l=>{const [c,txt]=lvState(l.i);return `<button class="lv ${l.boss?'boss':''} ${c} ${l.i===cur?'cur':''}" data-lv="${l.i}">${l.boss?bossIcon:`<b>${l.i+1}</b>`}<small>${l.ck?`${l.w===5?'Экзамен':'Контроль'} ${l.ck}<br>${['обычно','быстрее','очень быстро'][l.ck-1]}`:l.t}</small><span class="st">${txt}</span></button>`}).join('')+'</div></div>'}).join('');
  $$('[data-lv]').forEach(b=>b.onclick=()=>{ac();sfx.click();startLevel(+b.dataset.lv)});
  $$('[data-ear]').forEach(b=>b.onclick=()=>{sfx.click();S.ear=b.dataset.ear==='1';save();renderMap()});
+ $('#refTg')&&($('#refTg').onclick=()=>{sfx.click();S.set.ref=!S.set.ref;save();renderMap()});
  setTimeout(()=>$('.lv.cur')?.scrollIntoView({block:'center',behavior:'smooth'}),60)}
 
 /* ================= GAME ================= */
@@ -910,15 +934,15 @@ const ORDER=[0,1,2,3,4,5,6];
 const OKL={3:'малая',4:'1-я',5:'2-я',6:'3-я'};
 const keyFor=n=>$(`.key[data-l="${n.l}"][data-o="${n.o}"]`)||$(`.key[data-l="${n.l}"]`);
 function buildKeys(pool){const ord=S.set.shuffle?[...ORDER].sort(()=>Math.random()-.5):ORDER;G.ord=ord;
- const octs=[...new Set(pool.map(n=>n.o))].sort((a,b)=>b-a),ids=new Set(pool.map(n=>n.id));G.multi=octs.length>1;
- const K=(l,o)=>{const c=KC[l];return `<button class="key ${ids.has(LAT[l]+o)?'':'off'}" data-l="${l}" data-o="${o}" style="--c:${c[0]};--d:${c[1]};${c[2]?'--t:'+c[2]:''}">${RU[l]}${S.set.lat?`<small>${LAT[l]}</small>`:''}</button>`};
+ const octs=[pool[0].o],ls=new Set(pool.map(n=>n.l));G.multi=false;
+ const K=(l,o)=>{const c=KC[l];return `<button class="key ${ls.has(l)?'':'off'}" data-l="${l}" data-o="${o}" style="--c:${c[0]};--d:${c[1]};${c[2]?'--t:'+c[2]:''}">${RU[l]}${S.set.lat?`<small>${LAT[l]}</small>`:''}</button>`};
  const kb=$('#keys');kb.classList.toggle('rows',G.multi);const gm=$('#game');gm.classList.toggle('k2',octs.length===2);gm.classList.toggle('k3',octs.length>=3);kb.style.setProperty('--rows',octs.length);
  kb.innerHTML=G.multi?octs.map(o=>`<div class="krow"><span class="klab">${OKL[o]}</span>${ord.map(l=>K(l,o)).join('')}</div>`).join(''):ord.map(l=>K(l,octs[0])).join('');
  $$('.key').forEach(k=>k.addEventListener('pointerdown',e=>{e.preventDefault();answer(+k.dataset.l,k)}))}
 function newGame(o){
  G=Object.assign({ok:0,bad:0,qn:0,streak:0,best:0,errRun:0,catches:0,coins:0,dist:55,vis:55,tried:0,ok1:0,dustT:0,stepT:0,boost:0,prev:null,bag:[],caught:false,paused:false,end:false,lock:false,hintAt:0,newMed:[]},o);
  let mn=99,mx=-99;for(const n of G.pool){mn=Math.min(mn,n.step);mx=Math.max(mx,n.step)}G.rng=[mn,mx];
- const t=TH[G.th];const g=$('#game');g.style.setProperty('--bg',t.bg);applyTheme(g,G.th);g.classList.toggle('find',G.mode==='find');g.classList.toggle('earm',!!G.ear);g.classList.remove('rev');
+ const t=TH[G.th];const g=$('#game');g.style.setProperty('--bg',t.bg);applyTheme(g,G.th);g.classList.toggle('find',G.mode==='find');g.classList.toggle('earm',!!G.ear);g.classList.toggle('reff',!!S.set.ref);g.classList.remove('rev');
  const gt=$('#gt');gt.innerHTML=gtr(S.skin,S.wear);gt.className='chr run'+(S.skin==='legend'?' glow':'');
  const vs=S.set.vil||'auto';G.vil=vs!=='auto'?vs:G.vil||'drum';const dr=$('#dr');dr.innerHTML=`<div class="hpb"><i id="hpi" style="width:100%"></i></div>`+villain(G.vil,G.vil==='dino'?({cave:'#8e5bd8',arena:'#ff8a3d',space:'#4fb0e8'}[G.th]||'#8e5bd8'):t.drum,G.boss);dr.className='chr chase run '+G.vil+(G.boss?' boss':'');
  dr.style.display=G.chase?'':'none';$('#distb').style.display=G.chase?'':'none';
@@ -927,7 +951,11 @@ function newGame(o){
  buildKeys(G.pool);G.ghost=4;show('game');hud();music(!G.ear,G.th);if(G.intro?.length){G.paused=true;$('#staff').innerHTML='';intro(G.intro,()=>{if(!G)return;G.paused=false;next()})}else next()}
 function startLevel(i){const L=LV[i],w=WORLDS[L.w];
  newGame({mode:'level',lvl:i,pool:P(L.ids),goal:L.goal,hp:L.boss?L.goal:0,boss:!!L.boss,vil:w.vil,intro:L.nw,chase:true,ear:!!S.ear,rate:L.sp*[2.2,4.2,6.5][S.set.diff]*(S.ear?.85:1),th:w.th,title:(S.ear?'На слух · ':'')+(L.boss?L.t:'Уровень '+(i+1)+': '+L.t),sub:w.name})}
-function startMode(m){const oct=S.oct.length?S.oct:[4];const pool=P(oct.sort().map(o=>OCTR[o]).join(' '));const md=MODES.find(x=>x[0]===m);
+function weakNotes(){const L=Object.keys(S.stats).filter(id=>S.stats[id].n>=2).map(id=>{const s=S.stats[id],r=s.r||[];const rp=r.length?r.reduce((a,b)=>a+b,0)/r.length:1;return{id,p:Math.min(rp,s.ok/s.n)*.6+rp*.4}}).sort((a,b)=>a.p-b.p);
+ let w=L.filter(x=>x.p<.9).slice(0,5);if(w.length&&w.length<3)w=L.slice(0,3);return w.map(x=>N(x.id))}
+function startMode(m){if(m==='review'){const w=weakNotes();if(w.length<2){toast('Пока мало ответов — поиграй уровни, и игра сама найдёт трудные ноты');return}
+  newGame({mode:'review',pool:w,goal:15,chase:false,th:'forest',vil:'drum',title:'Повторим трудные ноты',sub:w.map(n=>n.full).join(', ')});return}
+ const oct=S.oct.length?S.oct:[4];const pool=P(oct.sort().map(o=>OCTR[o]).join(' '));const md=MODES.find(x=>x[0]===m);
  newGame({mode:m,pool,goal:{calm:20,speed:0,nomiss:0,exam:20,find:15}[m],chase:false,left:60,th:{calm:'forest',speed:'city',nomiss:'castle',exam:'space',find:'forest'}[m],vil:['drum','croc','dino'][Math.floor(Math.random()*3)],title:md[1],sub:'Октавы: '+oct.map(o=>OCTS[o]).join(', ')})}
 function pick(){const pool=G.pool;if(G.mode==='exam'||G.mode==='find'){if(!G.bag.length){G.bag=[...pool].sort(()=>Math.random()-.5);if(G.bag.length>1&&G.bag[G.bag.length-1].id===G.prev)G.bag.unshift(G.bag.pop())}return G.bag.pop()}
  const c=[];let tot=0;const pm=G.ear&&G.prev?N(G.prev).midi:null,near=pm!=null&&pool.some(n=>n.id!==G.prev&&Math.abs(n.midi-pm)<=12);
@@ -939,8 +967,8 @@ function next(){if(!G||G.end)return;const n=pick();G.cur=n;G.prev=n.id;G.t0=perf
  if(G.mode==='find'){G.ghost=Math.max(G.rng[0],Math.min(G.rng[1],4));$('#ask').innerHTML=`<small>Поставь на стан ноту</small>${n.full[0].toUpperCase()+n.full.slice(1)}`;drawStaff({ghost:G.ghost})}
  else drawStaff({note:n});
  if(G.ear){$('#game').classList.remove('rev');setTimeout(()=>{if(G&&G.cur===n&&!G.paused)earPlay()},350)}
- G.hintAt=(G.mode==='calm'||(S.set.hints&&G.errRun>=2))?performance.now()+(G.mode==='calm'?4000:2500):0;hud()}
-function rec(n,ok,ms,ans){const ST=G&&G.ear?(S.statsE||(S.statsE={})):S.stats;const s=ST[n.id]||(ST[n.id]={n:0,ok:0,ts:0,r:[]});s.n++;if(ok){s.ok++;s.ts+=Math.min(ms,15000)}s.r.push(ok?1:0);if(s.r.length>6)s.r.shift();
+ G.hintAt=(G.mode==='calm'||G.mode==='review'||(S.set.hints&&G.errRun>=2))?performance.now()+(G.mode==='calm'||G.mode==='review'?4000:2500):0;hud()}
+function rec(n,ok,ms,ans){S.days=S.days||{};S.days[today()]=(S.days[today()]||0)+1;clearTimeout(window._svT);window._svT=setTimeout(save,400);const ST=G&&G.ear?(S.statsE||(S.statsE={})):S.stats;const s=ST[n.id]||(ST[n.id]={n:0,ok:0,ts:0,r:[]});s.n++;if(ok){s.ok++;s.ts+=Math.min(ms,15000)}s.r.push(ok?1:0);if(s.r.length>6)s.r.shift();
  S.tot.n++;const d=day();if(ok){S.tot.ok++;d.ok++}else if(ans!=null&&!(G&&G.ear)){const k=RU[n.l]+'|'+ans;S.conf[k]=(S.conf[k]||0)+1}}
 function answer(l,key){if(!G||G.lock||G.end||G.caught||G.paused||G.mode==='find')return;ac();
  if(!key&&G.multi)return;key=key||$(`.key[data-l="${l}"]`);if(!key||key.classList.contains('off'))return;key.classList.add('prs');setTimeout(()=>key.classList.remove('prs'),120);
@@ -967,11 +995,11 @@ function resolve(ok,n,ms,ans,key){const fb=$('#fb'),gt=$('#gt'),first=!G.tried;
   if(G.chase&&G.dist<=0){caught();return}
   setTimeout(()=>{if(G&&!G.end&&!G.caught){G.lock=false;key&&key.classList.remove('bad')}},380)}
  hud()}
-function earPlay(){if(!G||!G.ear||!G.cur)return;ac();pluck(G.cur.midi,.85);const b=$('#earPlay');b.classList.remove('pl');void b.offsetWidth;b.classList.add('pl')}
+function earPlay(){if(!G||!G.ear||!G.cur)return;ac();const n=G.cur;if(S.set.ref){pluck(N('C'+n.o).midi,.7);clearTimeout(G.refT);G.refT=setTimeout(()=>{if(G&&G.cur===n)pluck(n.midi,.85)},850)}else pluck(n.midi,.85);const b=$('#earPlay');b.classList.remove('pl');void b.offsetWidth;b.classList.add('pl')}
 $('#earPlay').addEventListener('pointerdown',e=>{e.preventDefault();earPlay()});
 $('#earRef').addEventListener('pointerdown',e=>{e.preventDefault();ac();pluck(N('C4').midi,.8)});
 function leave(d){const cur=G.cur;setTimeout(()=>{if(!G||G.end||G.cur!==cur)return;{const g=$('#staff .nh');if(g)twNH(g,{x:0,o:1,s:1},{x:-70,y:-10,o:0,s:.85},260,k=>k*k)}$('#fb').className='fb';setTimeout(()=>{if(G&&G.cur===cur)next()},G.mode==='speed'?150:380)},d)}
-function checkEnd(){if(G.mode==='level'&&G.ok>=G.goal){finish();return true}if((G.mode==='calm'||G.mode==='exam'||G.mode==='find')&&G.qn>=G.goal){setTimeout(finish,500);G.lock=true;return true}return false}
+function checkEnd(){if(G.mode==='level'&&G.ok>=G.goal){finish();return true}if((G.mode==='calm'||G.mode==='review'||G.mode==='exam'||G.mode==='find')&&G.qn>=G.goal){setTimeout(finish,500);G.lock=true;return true}return false}
 function shoot(){const sc=$('#scene'),gt=$('#gt'),dr=$('#dr'),s=document.createElement('div');s.className='shot';s.textContent='♪';sc.appendChild(s);sfx.zap();
  const y=sc.clientHeight*.55,a=gt.offsetLeft,b=dr.offsetLeft;
  const an=s.animate([{left:a+'px',top:y+'px',transform:'scale(.6)'},{left:b+'px',top:(y-20)+'px',transform:'scale(1.4)'}],{duration:340,easing:'ease-in'});
@@ -1070,7 +1098,8 @@ function results(r){const t=TH[r.th];$('#res').style.background=t.bg;const acc=r
 function renderModes(){$('#octs').innerHTML=[3,4,5,6].map(o=>`<button class="chip ${S.oct.includes(o)?'on':''}" data-o="${o}">${OCTS[o]}${o===3?' (от Ми)':''}</button>`).join('');
  $$('[data-o]').forEach(b=>b.onclick=()=>{const o=+b.dataset.o;S.oct=S.oct.includes(o)?S.oct.filter(x=>x!==o):[...S.oct,o];if(!S.oct.length)S.oct=[o];save();renderModes();sfx.click()});
  const rec={speed:S.rec.speed&&'Рекорд: '+S.rec.speed,nomiss:S.rec.nomiss&&'Рекорд: '+S.rec.nomiss,exam:S.rec.exam&&'Лучший результат: '+S.rec.exam+'/20'};
- $('#mlist').innerHTML=MODES.map(([id,t,d,len])=>`<button class="mode" data-m="${id}"><b>${t}</b><span>${d}</span><em>${len}${rec[id]?' · '+rec[id]:''}</em></button>`).join('');
+ const wk=weakNotes();
+ $('#mlist').innerHTML=MODES.map(([id,t,d,len])=>`<button class="mode ${id==='review'?'rv':''}" data-m="${id}"><b>${t}</b><span>${d}</span>${id==='review'?`<span class="wk">${wk.length>=2?wk.map(n=>`<i>${n.full}</i>`).join(''):'Пока мало ответов — поиграй уровни'}</span>`:''}<em>${len}${rec[id]?' · '+rec[id]:''}</em></button>`).join('');
  $$('[data-m]').forEach(b=>b.onclick=()=>{ac();sfx.click();startMode(b.dataset.m)})}
 
 /* ================= COLLECTION ================= */
@@ -1109,8 +1138,41 @@ function renderStats(){const all=S.tot.n?Math.round(S.tot.ok/S.tot.n*100):0;
  <p class="note">Трудные ноты игра сама показывает чаще.</p></div></div>
  <div class="kpi" style="margin-top:14px"><div><b>${S.rec.speed}</b><span>рекорд «Скорость», нот за минуту</span></div><div><b>${S.rec.nomiss}</b><span>рекорд «Без ошибок»</span></div><div><b>${S.rec.exam}/20</b><span>лучшее «Испытание»</span></div></div>`}
 
+/* ================= ОТЧЁТ ДЛЯ УЧИТЕЛЯ ================= */
+const RT={ru:{t:'Нотный побег — отчёт для учителя',st:'Ученик',dt:'Дата',days:'Дней занятий',last14:'за последние 2 недели',rd:'Чтение нот',er:'На слух',lv:'пройдено уровней',of:'из',g:'без ошибок',y:'1–2 ошибки',o:'3 и больше ошибок',acc:'Правильных ответов с первого раза',tot:'всего нот',notes:'По нотам',hard:'Трудные ноты',conf:'Чаще всего путает',inst:'вместо',times:'раз',recs:'Рекорды',sp:'«Скорость»',nm:'«Без ошибок»',ex:'«Испытание»',none:'пока нет',last:'Последний пройденный уровень',ask:'Как тебя зовут?',askp:'Имя попадёт в отчёт для учителя',ok:'Готово',send:'Отправить',copy:'Скопировать',close:'Закрыть',copied:'Отчёт скопирован — вставь его в мессенджер',nm2:'Имя'},
+ uk:{t:'Нотна втеча — звіт для вчителя',st:'Учень',dt:'Дата',days:'Днів занять',last14:'за останні 2 тижні',rd:'Читання нот',er:'На слух',lv:'пройдено рівнів',of:'з',g:'без помилок',y:'1–2 помилки',o:'3 і більше помилок',acc:'Правильних відповідей з першого разу',tot:'усього нот',notes:'За нотами',hard:'Складні ноти',conf:'Найчастіше плутає',inst:'замість',times:'раз',recs:'Рекорди',sp:'«Швидкість»',nm:'«Без помилок»',ex:'«Випробування»',none:'поки немає',last:'Останній пройдений рівень',ask:'Як тебе звати?',askp:'Ім’я буде у звіті для вчителя',ok:'Готово',send:'Надіслати',copy:'Скопіювати',close:'Закрити',copied:'Звіт скопійовано — встав його в месенджер',nm2:'Ім’я'},
+ en:{t:'Note Escape — report for the teacher',st:'Student',dt:'Date',days:'Days practised',last14:'in the last 2 weeks',rd:'Reading notes',er:'By ear',lv:'levels completed',of:'of',g:'no mistakes',y:'1–2 mistakes',o:'3+ mistakes',acc:'Correct on the first try',tot:'notes in total',notes:'By note',hard:'Tricky notes',conf:'Most often mixes up',inst:'instead of',times:'times',recs:'Records',sp:'Speed',nm:'No mistakes',ex:'Challenge',none:'none yet',last:'Last completed level',ask:'What is your name?',askp:'Your name goes into the report for your teacher',ok:'Done',send:'Send',copy:'Copy',close:'Close',copied:'Report copied — paste it into your messenger',nm2:'Name'}};
+const rt=k=>(RT[window.LANG]||RT.ru)[k],TRX=x=>window.tr?window.tr(x):x;
+function lvSum(B){const v=Object.values(B||{});return{n:v.length,g:v.filter(x=>x===0).length,y:v.filter(x=>x>0&&x<=2).length,o:v.filter(x=>x>2).length}}
+function noteAcc(ST){const a=RU.map(()=>[0,0]);for(const id in ST||{}){const s=ST[id],l=LAT.indexOf(id[0]);if(l>=0){a[l][0]+=s.ok;a[l][1]+=s.n}}return RU.map((r,l)=>a[l][1]?`${TRX(r)} ${Math.round(a[l][0]/a[l][1]*100)}%`:null).filter(Boolean).join(', ')}
+function report(){const d=new Date(),days=Object.keys(S.days||{}),cut=new Date(Date.now()-14*864e5).toISOString().slice(0,10);
+ const R1=lvSum(S.best),R2=lvSum(S.bestE),pct=S.tot.n?Math.round(S.tot.ok/S.tot.n*100):0;
+ const lastI=Math.max(-1,...Object.keys(S.best||{}).map(Number));
+ const ids=Object.keys(S.stats).filter(id=>S.stats[id].n>=3).map(id=>({id,p:S.stats[id].ok/S.stats[id].n})).sort((a,b)=>a.p-b.p).filter(x=>x.p<.85).slice(0,5);
+ const conf=Object.entries(S.conf).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ const L=[`🎸 ${rt('t')}`,`${rt('st')}: ${S.name||'—'}`,`${rt('dt')}: ${d.toLocaleDateString()}`,`${rt('days')}: ${days.length} (${days.filter(x=>x>=cut).length} ${rt('last14')})`,'',
+  `📖 ${rt('rd')}: ${rt('lv')} ${R1.n} ${rt('of')} ${LV.length} — ✅ ${R1.g} ${rt('g')}, 🟡 ${R1.y} ${rt('y')}, 🟠 ${R1.o} ${rt('o')}`,
+  `👂 ${rt('er')}: ${rt('lv')} ${R2.n} ${rt('of')} ${LV.length} — ✅ ${R2.g} ${rt('g')}, 🟡 ${R2.y} ${rt('y')}, 🟠 ${R2.o} ${rt('o')}`];
+ if(lastI>=0)L.push(`${rt('last')}: ${lastI+1}. ${TRX(LV[lastI].t)}`);
+ L.push('',`🎯 ${rt('acc')}: ${pct}% (${rt('tot')}: ${S.tot.n})`);
+ const na=noteAcc(S.stats);if(na)L.push(`📖 ${rt('notes')}: ${na}`);const ne=noteAcc(S.statsE);if(ne)L.push(`👂 ${rt('notes')}: ${ne}`);
+ L.push(`⚠️ ${rt('hard')}: ${ids.length?ids.map(x=>`${TRX(N(x.id).full)} (${Math.round(x.p*100)}%)`).join(', '):rt('none')}`);
+ if(conf.length)L.push(`🔄 ${rt('conf')}: ${conf.map(([k,v])=>{const [a,b]=k.split('|');return `${TRX(b.split(' ')[0])} ${rt('inst')} ${TRX(a)} — ${v} ${rt('times')}`}).join('; ')}`);
+ L.push(`🏆 ${rt('recs')}: ${rt('sp')} ${S.rec.speed}, ${rt('nm')} ${S.rec.nomiss}, ${rt('ex')} ${S.rec.exam}/20`);
+ return L.join('\n')}
+function esc(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function showReport(){const txt=report();
+ const copy=()=>{const done=()=>toast(rt('copied'));if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,()=>{fallbackCopy(txt);done()});else{fallbackCopy(txt);done()}};
+ const btns=[];if(navigator.share)btns.push([rt('send'),()=>{navigator.share({title:rt('t'),text:txt}).catch(()=>{})},'o']);
+ btns.push([rt('copy'),copy,navigator.share?'':'o'],[rt('close'),()=>{}]);
+ dialog(rt('t'),`<span class="rep" translate="no">${esc(txt)}</span>`,btns)}
+function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+$('#repBtn').onclick=()=>{sfx.click();if(S.name){showReport();return}
+ dialog(rt('ask'),`${rt('askp')}<br><input id="nmIn" class="nmIn" maxlength="40" placeholder="${rt('nm2')}" translate="no">`,[[rt('ok'),()=>{const v=($('#nmIn')?.value||'').trim();if(v){S.name=v;save()}showReport()},'o']]);
+ setTimeout(()=>$('#nmIn')?.focus(),80)};
+
 /* ================= SETTINGS ================= */
-const SETS=[['sfx','Звуки','Сигналы правильного ответа, ошибки и удара'],['music','Музыка','Тихие переборы на настоящей классической гитаре'],['pluck','Звук ноты','Мягкий звук классической гитары при правильном ответе'],['gtr','Звучание гитары','Нота звучит на октаву ниже написанного, как на настоящей гитаре'],['lat','Латинские названия','Показывать C D E F G A B на кнопках'],['shuffle','Перемешивать кнопки','Новый порядок кнопок на каждом уровне — чтобы читать ноты, а не запоминать места'],['hints','Подсказки','После двух ошибок подряд следующая нота подскажет себя через пару секунд']];
+const SETS=[['ref','До перед нотой','В режиме «На слух» сначала звучит До, потом загаданная нота — так проще сравнивать'],['sfx','Звуки','Сигналы правильного ответа, ошибки и удара'],['music','Музыка','Тихие переборы на настоящей классической гитаре'],['pluck','Звук ноты','Мягкий звук классической гитары при правильном ответе'],['gtr','Звучание гитары','Нота звучит на октаву ниже написанного, как на настоящей гитаре'],['lat','Латинские названия','Показывать C D E F G A B на кнопках'],['shuffle','Перемешивать кнопки','Новый порядок кнопок на каждом уровне — чтобы читать ноты, а не запоминать места'],['hints','Подсказки','После двух ошибок подряд следующая нота подскажет себя через пару секунд']];
 function renderSett(){$('#setc').innerHTML=SETS.map(([k,t,d])=>`<div class="set"><div><b>${t}</b><small>${d}</small></div><button class="tg ${S.set[k]?'on':''}" data-set="${k}" role="switch" aria-checked="${!!S.set[k]}" aria-label="${t}"></button></div>`).join('')+
  `<div class="set"><div><b>Громкость</b></div><input type="range" id="vol" min="0" max="1" step=".05" value="${S.set.vol}" aria-label="Громкость"></div>
  <div class="set"><div><b>Кто догоняет</b><small>По мирам — в каждом мире свой злодей</small></div><div class="seg">${[['auto','По мирам'],['drum','Барабан'],['croc','Крокодил'],['dino','Динозавр']].map(([k,t])=>`<button class="${(S.set.vil||'auto')===k?'on':''}" data-vil="${k}">${t}</button>`).join('')}</div></div>
